@@ -24,6 +24,7 @@ export const loadCircuitJsonToGltf =
 
         if (dynamicGlobal) return dynamicGlobal
 
+        circuitJsonToGltfModulePromise = null
         throw new Error(
           'Unable to load "circuit-json-to-gltf" from import() or globalThis.tscircuitDynamicModules.',
           { cause: error },
@@ -34,6 +35,9 @@ export const loadCircuitJsonToGltf =
   }
 
 export const loadPoppyGl = async (): Promise<PoppyGlModule> => {
-  poppyGlModulePromise ??= import("poppygl")
+  poppyGlModulePromise ??= import("poppygl").catch((error) => {
+    poppyGlModulePromise = null
+    throw error
+  })
   return poppyGlModulePromise
 }

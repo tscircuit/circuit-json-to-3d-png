@@ -9,9 +9,7 @@ type ArrayBufferLikeObject = {
 }
 
 export type ArrayBufferInput =
-  | ArrayBuffer
-  | ArrayBufferView
-  | ArrayBufferLikeObject
+  ArrayBuffer | ArrayBufferView | ArrayBufferLikeObject
 
 export type Uint8ArrayInput = ArrayBuffer | ArrayBufferView
 
@@ -26,7 +24,12 @@ export const normalizeToArrayBuffer = async (
     return viewToArrayBuffer(value as ArrayBufferView)
   }
 
-  if ("arrayBuffer" in value && typeof value.arrayBuffer === "function") {
+  if (
+    value !== null &&
+    typeof value === "object" &&
+    "arrayBuffer" in value &&
+    typeof value.arrayBuffer === "function"
+  ) {
     const result = value.arrayBuffer()
     return result instanceof Promise ? await result : result
   }

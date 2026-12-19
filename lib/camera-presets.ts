@@ -80,7 +80,7 @@ export function applyCameraPreset(
   preset: CameraPreset,
   cam: CameraOptions,
 ): CameraOptions {
-  if (!(preset in CAMERA_PRESETS)) {
+  if (!Object.prototype.hasOwnProperty.call(CAMERA_PRESETS, preset)) {
     throw new Error(
       `Unknown camera preset "${preset}". Valid presets: ${CAMERA_PRESET_NAMES.join(", ")}`,
     )
